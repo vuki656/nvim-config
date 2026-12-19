@@ -82,24 +82,22 @@ local watch = require("vim._watch")
 local watchfiles = require("vim.lsp._watchfiles")
 
 if watchfiles._watchfunc == watch.inotify then
-    watchfiles._watchfunc = function(path, opts, callback)
-        local ignored = ignored_dot_dirs(path)
-
-        if #ignored == 0 then
-            return watch.inotify(path, opts, callback)
-        end
-
+    watchfiles._watchfunc = function(rules, opts, callback)
         local system = vim.system
 
         vim.system = function(cmd, ...)
-            for _, name in ipairs(ignored) do
-                table.insert(cmd, #cmd, "@" .. vim.fs.joinpath(path, name))
+            if cmd[1] == "inotifywait" then
+                local root = cmd[#cmd]
+
+                for _, name in ipairs(ignored_dot_dirs(root)) do
+                    table.insert(cmd, #cmd, "@" .. vim.fs.joinpath(root, name))
+                end
             end
 
             return system(cmd, ...)
         end
 
-        local ok, cancel = pcall(watch.inotify, path, opts, callback)
+        local ok, cancel = pcall(watch.inotify, rules, opts, callback)
 
         vim.system = system
 
