@@ -45,7 +45,6 @@ installer_tools.setup({
         "eslint_d",
         "fixjson",
         "hadolint",
-        "luacheck",
         "prettier",
         "rust-analyzer",
         "shellcheck",
