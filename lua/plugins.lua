@@ -28,50 +28,9 @@ require("lazy").setup(
             end,
         },
         {
-            "kevinhwang91/nvim-ufo",
-            dependencies = { "kevinhwang91/promise-async" },
-            event = "VeryLazy",
-            config = function()
-                require("plugins.fold")
-            end,
-        },
-        {
             "karb94/neoscroll.nvim",
             config = function()
                 require("plugins.scrollspeed")
-            end,
-        },
-        {
-            "nvim-neotest/neotest",
-            event = "VeryLazy",
-            dependencies = {
-                "nvim-neotest/nvim-nio",
-                "nvim-lua/plenary.nvim",
-                "nvim-treesitter/nvim-treesitter",
-                "marilari88/neotest-vitest",
-                "nvim-neotest/neotest-jest",
-            },
-            config = function()
-                require("plugins.test-runner")
-            end,
-        },
-        {
-            "mfussenegger/nvim-dap",
-            event = "VeryLazy",
-            dependencies = {
-                "rcarriga/nvim-dap-ui",
-                "nvim-neotest/nvim-nio",
-                "theHamsta/nvim-dap-virtual-text",
-                "jay-babu/mason-nvim-dap.nvim",
-            },
-            config = function()
-                require("plugins.debugger")
-            end,
-        },
-        {
-            "github/copilot.vim",
-            config = function()
-                require("plugins.copilot")
             end,
         },
         {
@@ -85,27 +44,6 @@ require("lazy").setup(
             "j-hui/fidget.nvim",
             config = function()
                 require("plugins.lsp-status")
-            end,
-        },
-        {
-            "andrewferrier/debugprint.nvim",
-            event = "VeryLazy",
-            config = function()
-                require("plugins.print")
-            end,
-        },
-        {
-            "MagicDuck/grug-far.nvim",
-            event = "VeryLazy",
-            config = function()
-                require("plugins.replace")
-            end,
-        },
-        {
-            "folke/zen-mode.nvim",
-            event = "VeryLazy",
-            config = function()
-                require("plugins.focus")
             end,
         },
         {
@@ -173,13 +111,6 @@ require("lazy").setup(
             end,
         },
         {
-            "nvim-mini/mini.splitjoin",
-            event = "VeryLazy",
-            config = function()
-                require("plugins.split-join")
-            end,
-        },
-        {
             dir = vim.fn.stdpath("config") .. "/lua/plugins/status-line",
             event = "VeryLazy",
             config = function()
@@ -222,12 +153,6 @@ require("lazy").setup(
             dependencies = {
                 "onsails/lspkind.nvim",
                 {
-                    "l3mon4d3/luasnip",
-                    config = function()
-                        require("plugins.snippets")
-                    end,
-                },
-                {
                     "windwp/nvim-autopairs",
                     config = function()
                         require("plugins.auto-pairs")
@@ -238,7 +163,6 @@ require("lazy").setup(
                 "hrsh7th/cmp-path",
                 "hrsh7th/cmp-nvim-lua",
                 "hrsh7th/cmp-cmdline",
-                "saadparwaiz1/cmp_luasnip",
             },
         },
         {

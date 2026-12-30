@@ -36,6 +36,8 @@ local function enable_treesitter(event)
     vim.treesitter.start(buffer, language)
 
     vim.bo[buffer].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    vim.wo[0][0].foldmethod = "expr"
+    vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
 end
 
 vim.api.nvim_create_autocmd("FileType", {

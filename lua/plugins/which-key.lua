@@ -25,7 +25,6 @@ which_key.setup({
         { "<leader>l", group = "Language" },
         { "<leader>h", group = "Hunk" },
         { "<leader>m", group = "Mark" },
-        { "<leader>i", group = "Inspect" },
         { "<leader>o", group = "Open" },
         { "<leader>u", group = "Utility" },
         { "<leader>k", group = "Kill" },

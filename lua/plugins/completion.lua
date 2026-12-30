@@ -4,12 +4,12 @@
 
 local cmp = require("cmp")
 local lspkind = require("lspkind")
-local snippets = require("luasnip")
 
 lspkind.init()
 
 local colors = require("utils.colors")
 local set_highlight = require("utils.set-highlight")
+local set_keymap = require("utils.set-keymap")
 
 local has_words_before = function()
     local line, column = unpack(vim.api.nvim_win_get_cursor(0))
@@ -38,7 +38,7 @@ cmp.setup({
     },
     snippet = {
         expand = function(args)
-            snippets.lsp_expand(args.body)
+            vim.snippet.expand(args.body)
         end,
     },
     mapping = {
@@ -71,7 +71,6 @@ cmp.setup({
     },
     sources = {
         { name = "nvim_lsp" },
-        { name = "luasnip", max_item_count = 10 },
         {
             name = "buffer",
             max_item_count = 10,
@@ -123,6 +122,35 @@ cmp.setup.cmdline("/", {
         { name = "buffer" },
     },
     mapping = cmp.mapping.preset.cmdline(),
+})
+
+--------------------------------------------------------------------------------------------
+------------------------------------- KEYMAPS ----------------------------------------------
+--------------------------------------------------------------------------------------------
+
+set_keymap({
+    list = {
+        {
+            modes = { "i", "s" },
+            key = "<C-k>",
+            actions = function()
+                if vim.snippet.active({ direction = 1 }) then
+                    vim.snippet.jump(1)
+                end
+            end,
+            description = "Go to next snippet placeholder",
+        },
+        {
+            modes = { "i", "s" },
+            key = "<C-j>",
+            actions = function()
+                if vim.snippet.active({ direction = -1 }) then
+                    vim.snippet.jump(-1)
+                end
+            end,
+            description = "Go to previous snippet placeholder",
+        },
+    },
 })
 
 --------------------------------------------------------------------------------------------
